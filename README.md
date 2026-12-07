@@ -1,37 +1,16 @@
 # Smart Waste Classifier
 
-This project uses a convolutional neural network and MobileNetV2 transfer learning to classify waste images into 6 categories:
-- cardboard
-- glass
-- metal
-- paper
-- plastic
-- trash
+A final-year computer vision project that uses a frozen MobileNetV2 backbone and a trained classification head to recognize cardboard, glass, metal, paper, plastic, and trash.
 
-### 📌 Features
-- Deep learning model built in TensorFlow/Keras  
-- Dataset from Kaggle  
-- Accuracy ~73% on validation set  
-- Graphs of training accuracy & loss included  
-- Fully reproducible using Google Colab notebook
+## Reproduce the notebook
 
-### 📚 How to run
-1. Download the notebook (`Final_year_project.ipynb`)
-2. Open it in Google Colab
-3. Upload `kaggle.json`
-4. Run all cells
+1. Open [Final_year_project.ipynb](Final_year_project.ipynb) in Google Colab.
+2. Upload the garbage classification dataset archive used by the notebook. Its extraction cell expects `/content/archive 2.zip`. Update that path if your archive has a different name.
+3. Confirm that the extracted directory contains the six class folders, then point `data_path` at it and run the training cells.
+4. Inspect the accuracy and loss plots. Use the final prediction cells to try a sample image after setting its local path.
 
-### 📊 Results
-- Training accuracy ~99%  
-- Validation accuracy ~73%  
-- Loss curves included in the report
+## Results and limitations
 
-### 🧠 Future Improvements
-- Fine-tune MobileNetV2 layers  
-- Increase dataset size  
-- Add data augmentation  
-- Deploy via Streamlit web app  
+The original README reported approximately 99% training accuracy and 73% validation accuracy. The notebook uses a 20% validation split. The gap suggests overfitting, and validation results should be reported separately from performance on a held-out test set. A confusion matrix and per-class results would show where to focus the next iteration.
 
----
-
-Made with ❤️ for my final year project.
+The notebook saves the trained model as `waste_classifier_cnn.h5` in the runtime after training.
